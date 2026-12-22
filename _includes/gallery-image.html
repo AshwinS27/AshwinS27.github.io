@@ -1,0 +1,6 @@
+{%- assign caption = site.data.captions[include.file.basename] -%}
+{%- assign size = site.data.image_sizes[include.file.basename] -%}
+{%- assign thumb = include.file.path | replace_first: "/images/", "/images/thumbs/" -%}
+{%- assign paths = site.static_files | map: "path" -%}
+{%- unless paths contains thumb -%}{%- assign thumb = include.file.path -%}{%- endunless -%}
+<img src="{{ thumb | relative_url }}" alt="{{ caption | default: include.file.basename | replace: '-', ' ' | replace: '_', ' ' | escape }}"{% if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %} loading="lazy">

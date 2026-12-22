@@ -1,0 +1,10 @@
+- group: Languages
+  items: [Go, Python, Java, C++, TypeScript, SQL]
+- group: AI and ML
+  items: [PyTorch, MCP, Deep learning, Computer vision]
+- group: AI infrastructure
+  items: [SageMaker HyperPod, Kubernetes, EKS, Karpenter, GPU and CPU workload orchestration, Autoscaling]
+- group: AWS
+  items: [Lambda, DynamoDB, Step Functions, ECS, CloudFormation, CDK, CloudWatch]
+- group: Engineering
+  items: [Distributed systems, Public API design, CI/CD, Integration and load testing, Production operations]

@@ -1,0 +1,14 @@
+{%- comment -%} Sets `photos` and `art` from whatever is in the two image folders {%- endcomment -%}
+{%- assign exts = ".jpg,.jpeg,.png,.webp,.JPG,.JPEG,.PNG" | split: "," -%}
+{%- assign photos = "" | split: "" -%}{%- assign art = "" | split: "" -%}
+{%- assign sorted_files = site.static_files | sort: "path" -%}
+{%- for file in sorted_files -%}
+  {%- if exts contains file.extname -%}
+    {%- if file.path contains "/images/photography/" -%}{%- assign photos = photos | push: file -%}{%- endif -%}
+    {%- if file.path contains "/images/art/" -%}{%- assign art = art | push: file -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign piece_count = photos.size | plus: art.size -%}
+{%- assign gallery_title = "Photography and art" -%}
+{%- if art.size == 0 -%}{%- assign gallery_title = "Photography" -%}{%- endif -%}
+{%- if photos.size == 0 and art.size > 0 -%}{%- assign gallery_title = "Art" -%}{%- endif -%}

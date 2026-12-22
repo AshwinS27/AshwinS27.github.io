@@ -1,16 +1,15 @@
-<footer class="mt-auto py-3 text-center">
-
-  <small class="text-muted mb-2">
-    <i class="fas fa-code"></i> with <i class="fas fa-heart"></i>
-    by <strong>{{ site.author.name }}</strong>
-  </small>
-
-  {% include social.html %}
-
-  {%- assign theme_name = "portfolYOU" -%}
-  {%- assign theme_repo = "https://github.com/YoussefRaafatNasry/portfolYOU" -%}
-  <small id="attribution">
-    theme <a href="{{ theme_repo }}">{{ theme_name }}</a>
-  </small>
-
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <a class="footer-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <div class="footer-row">
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+      <ul>
+        {%- for link in site.author.links %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ site.resume | relative_url }}">Resume</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>

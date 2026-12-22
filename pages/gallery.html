@@ -1,0 +1,17 @@
+---
+layout: default
+title: Gallery
+permalink: /gallery/
+---
+{% include gallery-count.html %}
+<section class="wrap listing">
+  <h1>{{ gallery_title }}</h1>
+  {% if photos.size > 0 %}{% if art.size > 0 %}<h2 id="photography">Photography</h2>{% endif %}{% include gallery-grid.html files=photos %}{% endif %}
+  {% if art.size > 0 %}{% if photos.size > 0 %}<h2 id="art">Art</h2>{% endif %}{% include gallery-grid.html files=art %}{% endif %}
+  {% if piece_count == 0 %}<p>The first pieces are on their way.</p>{% endif %}
+</section>
+<dialog class="viewer" aria-label="Image viewer">
+  <img alt=""><p></p>
+  <div class="viewer-bar"><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div>
+</dialog>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}" defer></script>

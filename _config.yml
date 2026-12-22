@@ -1,100 +1,50 @@
-### Site Settings ###
-title               : Ashwin's website!
-description         : >-
-                      I turn coffee :coffee: into code,
-                      use tabs over spaces
-                      and never broke production.
-baseurl             : /AshwinS27.github.io                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
-repository          : AshwinS27/AshwinS27.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-remote_theme        : AshwinS27/AshwinS27.github.io
-open_new_tab        : false                             # Opens external URLs in new tab (works for posts, projects and navbar only)
+### Site ###
+title: Ashwin Saxena
+tagline: I build systems for training large AI models. I also make robots, photos and art.
+description: Ashwin Saxena is a software engineer on Amazon SageMaker HyperPod who also makes robots, photography and art. Projects, experience and contact details.
+url: https://www.ashwinsaxena.com
+baseurl: ""
+repository: AshwinS27/AshwinS27.github.io
 
+### Navigation ###
+# Gallery hides itself until images/photography or images/art has an image in it.
+# To bring the blog back, add a Blog entry with url /blog/.
+navigation:
+  - title: Projects
+    url: /projects/
+  - title: Gallery
+    url: /gallery/
+  - title: About
+    url: /about/
 
-### Plugins ###
+resume: /assets/Resume.pdf
+
+### Author ###
+author:
+  name: Ashwin Saxena
+  email: saxenaashwin27@gmail.com
+  image: /images/me-1100.jpg
+  links:
+    - title: GitHub
+      url: https://github.com/AshwinS27
+    - title: LinkedIn
+      url: https://www.linkedin.com/in/ashwin-s-6aa596169
+    - title: Twitter
+      url: https://twitter.com/ashwinsaxena27
+    - title: YouTube
+      url: https://www.youtube.com/channel/UCGRh8AhfS2pTCH-bjl5TYQw
+
+### Build ###
 plugins:
   - jemoji
-
-
-### Navbar Settings ###
-nav_exclude:                                            # The following paths are excluded from navbar
-  - pages/tags.html
-  - pages/404.html
-  - pages/index.md
-
-### Author Info ###
-author:
-  name              : Ashwin Saxena
-  image             : /images/me.jpeg
-#  behance           : your_username
-# dribbble          : your_username
-  email             : ashwinsa@umich.edu
-#  facebook          : your_username
-  github            : AshwinS27
-# gitlab            : your_username
-# instagram         : your_username
-# kaggle            : your_username
-  linkedin          : ashwin-s-6aa596169
-#  medium            : your_username
-# soundcloud        : your_username
-# spotify           : your_username
-# stackoverflow     : your_user_id
-# tumblr            : your_username.tumblr.com
-# twitch            : your_username
-  twitter           : ashwinsaxena27
-# vimeo             : your_username
-  youtube           : channel/UCGRh8AhfS2pTCH-bjl5TYQw
-# keybase           : your_username
-
-
-### Posts ###
 permalink: /blog/:title
-
-
-### Collections ###
 collections:
   projects:
     output: true
     permalink: /projects/:name
-
-### Disqus ###
-disqus:
-  shortname: your-short-name-disqus                     # Your website Shortname on disqus
-
-
-### Analytics ###
-analytics:
-  enabled: false                                        # Set true to enable analytics
-  google:
-    tracking_id: your-google-tracking-id
-
-
-### Buy me a coffee ###
-# See https://www.buymeacoffee.com/
-buymeacoffee:
-  enabled: false
-  username: your_username
-  color: "#007bff"
-  message: "Thank you for visiting."                    # Message to be displayed aside from the button for a few seconds.
-  description: "Support me on Buy me a coffee!"
-
-
-### Defaults for collections ###
 defaults:
-  - scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "page"
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      comments: false                                   # Set to true to enable disqus comments
-
-
-### Exclude from processing ###
-exclude:
-  - README.md
-  - CONTRIBUTING.md
-  - LICENSE
-  - "*.log"
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, images/photography/README.md, images/art/README.md, Gemfile, Gemfile.lock, "*.log"]

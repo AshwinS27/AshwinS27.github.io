@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="wrap article">
+  <a class="back" href="{{ '/projects/' | relative_url }}">All projects</a>
+  <h1>{{ page.name }}</h1>
+  <p class="lede">{{ page.description }}</p>
+  <div class="project-meta">
+    <span>{{ page.tools | join: ", " }}</span>
+    {% if page.report or page.code %}<span class="actions">
+      {% if page.report %}<a class="btn" href="{{ page.report }}">Read the report</a>{% endif %}
+      {% if page.code %}<a class="btn btn-quiet" href="{{ page.code }}">View code</a>{% endif %}
+    </span>{% endif %}
+  </div>
+  <div class="prose">{{ content }}</div>
+</article>
