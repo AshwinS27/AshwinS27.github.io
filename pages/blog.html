@@ -1,9 +1,16 @@
 ---
 layout: default
 title: Blog
-weight: 2
 permalink: /blog/
 ---
-
-{% include blog/search.html %}
-{% include blog/index.html %}
+<section class="wrap listing">
+  <h1>Blog</h1>
+  <ul class="rows">
+    {% for post in site.posts %}
+    <li><a href="{% if post.external_url %}{{ post.external_url }}{% else %}{{ post.url | relative_url }}{% endif %}">
+      <span class="row-title">{{ post.title }}</span>
+      <span>{{ post.description }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>

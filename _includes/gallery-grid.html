@@ -1,0 +1,5 @@
+<div class="gallery">
+  {%- for file in include.files %}
+  <a href="{{ file.path | relative_url }}" data-caption="{{ site.data.captions[file.basename] | escape }}">{% include gallery-image.html file=file %}</a>
+  {%- endfor %}
+</div>

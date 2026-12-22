@@ -1,0 +1,42 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<section class="wrap about">
+  <div>
+    <h1>About me</h1>
+    <div class="prose">
+      <p>I’m a software engineer at Amazon Web Services in Seattle. I work on SageMaker HyperPod, the service for training and running large AI models on clusters of machines, where I design public APIs and build autoscaling on Kubernetes.</p>
+      <p>I studied computer science and computer engineering at the University of Michigan in Ann Arbor. Along the way I developed an affinity for robotics, computer vision and machine learning, and most of the projects here sit where those three meet.</p>
+      <p>At Michigan I was president of the Autonomous Robotic Vehicle project team, where we built an autonomous robot to compete, and an elected senator in the Engineering Student Government. In my free time I take photos, make art, bake, watch movies and work out.</p>
+      <p>I turn coffee into code, use tabs over spaces and never broke production.</p>
+    </div>
+  </div>
+  <img src="{{ site.author.image }}" alt="Ashwin Saxena, smiling, in a dark suit and blue tie on a tree-lined path" width="989" height="1100">
+</section>
+
+<section class="wrap section">
+  <h2>Skills</h2>
+  <dl class="skills">
+    {% for skill in site.data.skills %}
+    <div><dt>{{ skill.group }}</dt><dd>{{ skill.items | join: ", " }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="wrap section">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    {% for item in site.data.timeline %}
+    <li>
+      <p class="date">{{ item.from }} to {{ item.to }}</p>
+      <div>
+        <h3>{{ item.org }}</h3>
+        <p class="role">{{ item.role }}{% if item.note %}<br>{{ item.note }}{% endif %}</p>
+        {% if item.points %}<ul>{% for point in item.points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

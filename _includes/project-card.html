@@ -1,0 +1,15 @@
+{%- assign project = include.project -%}
+{%- assign href = project.external_url -%}
+{%- unless href -%}{%- assign href = project.url | relative_url -%}{%- endunless -%}
+<a class="card" href="{{ href }}">
+  <div class="card-media{% if project.image_fit == 'contain' %} contain{% endif %}">
+    {%- if project.image -%}
+    <img src="{{ project.image }}" alt="" loading="lazy">
+    {%- else -%}
+    <span>{{ project.name }}</span>
+    {%- endif -%}
+  </div>
+  <h3>{{ project.name }}{% if project.external_url %}{% include external.html %}{% endif %}</h3>
+  <p>{{ project.description }}</p>
+  <p class="tools">{{ project.tools | join: ", " }}</p>
+</a>

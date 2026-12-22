@@ -1,0 +1,72 @@
+---
+layout: default
+permalink: /
+---
+<div class="gutter">
+  <section class="hero">
+    <canvas id="cloud" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>Hello, I’m Ashwin</h1>
+      <p>{{ site.tagline }}</p>
+      <div class="actions">
+        <a class="btn btn-maize" href="{{ '/projects/' | relative_url }}">See my projects</a>
+        <a class="btn btn-glass" href="{{ site.resume | relative_url }}">Resume</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="wrap intro">
+  <p class="statement"><strong>AI infrastructure, robotics and computer vision.</strong> I’m a software engineer on Amazon SageMaker HyperPod in Seattle, working on the clusters that train large AI models. Before that I studied at the University of Michigan, where I led the autonomous robotic vehicle team. Away from the keyboard, I take photos and make art.</p>
+  <img src="{{ site.author.image }}" alt="Ashwin Saxena, smiling, in a dark suit and blue tie on a tree-lined path" width="989" height="1100">
+</section>
+
+{% assign projects = site.projects | sort: "order" %}
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Projects</h2>
+    <a href="{{ '/projects/' | relative_url }}">See all {{ projects | size }}</a>
+  </div>
+  <div class="cards cards-2">
+    {% for project in projects %}{% if project.featured %}{% include project-card.html project=project %}{% endif %}{% endfor %}
+  </div>
+  <ul class="rows">
+    {% for project in projects %}{% unless project.featured %}
+    <li><a href="{% if project.external_url %}{{ project.external_url }}{% else %}{{ project.url | relative_url }}{% endif %}">
+      <span class="row-title">{{ project.name }}{% if project.external_url %}{% include external.html %}{% endif %}</span>
+      <span>{{ project.description }}</span>
+    </a></li>
+    {% endunless %}{% endfor %}
+  </ul>
+</section>
+
+{% include gallery-count.html %}
+{% if piece_count > 0 %}
+{% assign pieces = photos | concat: art %}
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{{ gallery_title }}</h2>
+    <a href="{{ '/gallery/' | relative_url }}">Open the gallery</a>
+  </div>
+  <div class="strip">
+    {% for file in pieces limit: 4 %}<a href="{{ '/gallery/' | relative_url }}">{% include gallery-image.html file=file %}</a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Experience</h2>
+    <a href="{{ '/about/' | relative_url }}">Read the details</a>
+  </div>
+  <ul class="rows rows-dated">
+    {% for item in site.data.timeline %}
+    <li><div>
+      <span class="row-title">{{ item.org }}</span>
+      <span>{{ item.role }}</span>
+      <span class="date">{{ item.from }} to {{ item.to }}</span>
+    </div></li>
+    {% endfor %}
+  </ul>
+</section>
+<script src="{{ '/assets/js/cloud.js' | relative_url }}" defer></script>

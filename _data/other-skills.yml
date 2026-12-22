@@ -1,7 +1,0 @@
-- name: AWS Suite
-  percentage: 90
-  color: info
-
-- name: Machine Learning
-  percentage: 90
-  color: success
